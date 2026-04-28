@@ -7,6 +7,29 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Book Club (Книжный клуб)
+
+Laravel 8 проект для книжного клуба: каталог книг, вишлисты, отзывы, обсуждение глав и демо-страница “оплаты без оплаты” (создаёт заявку `orders` без интеграции платёжки).
+
+### Что уже есть в коде
+
+- Web-страницы: `/books`, `/books/{slug}`, `/books/{slug}/chapters/{id}`, `/wishlist`, `/checkout`, `/orders/{id}`
+- Модели/таблицы: `Book`, `Author`, `Genre`, `Chapter`, `Review`, `Wishlist`, `WishlistItem`, `ChapterComment`, `Plan`, `Order`
+- Демо-сид: `DemoBookClubSeeder` (книги, главы и тарифы)
+
+### Быстрый старт (локально)
+
+1) Настрой `.env` (БД MySQL)
+2) Прогони миграции и сиды:
+
+`php artisan migrate --seed`
+
+3) Запусти:
+
+`php artisan serve`
+
+---
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

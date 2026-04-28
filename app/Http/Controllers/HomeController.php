@@ -2,27 +2,39 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Author;
+use App\Models\Book;
+use App\Models\ChapterComment;
+use App\Models\Review;
+use App\Models\Wishlist;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('auth');
     }
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index()
+    public function index(Request $request)
     {
-        return view('home');
+        $user = $request->user();
+
+        $wishlist = Wishlist::query()
+            ->with('items.book')
+            ->where('user_id', $user->id)
+            ->latest()
+            ->first();
+
+        return view('home', [
+            'stats' => [
+                'books' => Book::count(),
+                'authors' => Author::count(),
+                'reviews' => Review::count(),
+                'comments' => ChapterComment::count(),
+            ],
+            'wishlist' => $wishlist,
+            'myReviewCount' => $user->reviews()->count(),
+        ]);
     }
 }

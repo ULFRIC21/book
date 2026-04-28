@@ -3,81 +3,90 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <title>{{ config('app.name', 'Laravel') }}</title>
-
-    <!-- Scripts -->
+    <title>{{ config('app.name', 'Книжный клуб') }}</title>
     <script src="{{ asset('js/app.js') }}" defer></script>
-
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-
-    <!-- Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 </head>
-<body>
-    <div id="app">
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-            <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
-                    {{ config('app.name', 'Laravel') }}
+<body class="club-shell">
+<div id="app">
+    <header class="club-header">
+        <div class="container">
+            <nav class="club-nav">
+                <a class="club-brand" href="{{ route('books.index') }}">
+                    <span class="club-brand-mark">П</span>
+                    <span>
+                        <span class="club-brand-title">Книжный клуб</span>
+                        <span class="club-brand-subtitle">Каталог книг, вишлисты, рецензии, обсуждения глав</span>
+                    </span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
 
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav me-auto">
-
-                    </ul>
-
-                    <!-- Right Side Of Navbar -->
-                    <ul class="navbar-nav ms-auto">
-                        <!-- Authentication Links -->
-                        @guest
-                            @if (Route::has('login'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                                </li>
-                            @endif
-
-                            @if (Route::has('register'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                                </li>
-                            @endif
-                        @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
-                                </a>
-
-                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        {{ __('Logout') }}
-                                    </a>
-
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                        @csrf
-                                    </form>
-                                </div>
-                            </li>
-                        @endguest
-                    </ul>
+                <div class="club-links">
+                    <a href="{{ route('books.index') }}" class="club-link {{ request()->routeIs('books.*') ? 'is-active' : '' }}">Каталог</a>
+                    <a href="{{ route('authors.index') }}" class="club-link {{ request()->routeIs('authors.*') ? 'is-active' : '' }}">Авторы</a>
+                    <a href="{{ route('genres.index') }}" class="club-link {{ request()->routeIs('genres.*') ? 'is-active' : '' }}">Жанры</a>
+                    @auth
+                        <a href="{{ route('wishlist.show') }}" class="club-link {{ request()->routeIs('wishlist.*') ? 'is-active' : '' }}">Вишлист</a>
+                        <a href="{{ route('checkout.create') }}" class="club-link {{ request()->routeIs('checkout.*', 'orders.*') ? 'is-active' : '' }}">Клуб</a>
+                        @if(auth()->user()->is_admin)
+                            <a href="{{ route('admin.index') }}" class="club-link {{ request()->routeIs('admin.*') ? 'is-active' : '' }}">Админка</a>
+                        @endif
+                    @endauth
                 </div>
-            </div>
-        </nav>
 
-        <main class="py-4">
-            @yield('content')
-        </main>
-    </div>
+                <div class="club-auth">
+                    @guest
+                        <a href="{{ route('login') }}" class="club-button club-button-secondary">Войти</a>
+                        <a href="{{ route('register') }}" class="club-button">Войти в клуб</a>
+                    @else
+                        <span class="club-user">{{ Auth::user()->name }}</span>
+                        <a href="{{ route('home') }}" class="club-link">Кабинет</a>
+                        <a href="{{ route('logout') }}" class="club-link"
+                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Выйти</a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
+                    @endguest
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="club-main">
+        @yield('content')
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <div class="footer-title">Книжный клуб</div>
+                <a href="{{ route('books.index') }}" class="footer-link">Каталог книг</a>
+                <a href="{{ route('wishlist.show') }}" class="footer-link">Вишлисты</a>
+                <a href="{{ route('books.index') }}" class="footer-link">Рецензии</a>
+                <a href="{{ route('books.index') }}" class="footer-link">Обсуждения глав</a>
+            </div>
+            <div class="footer-column">
+                <div class="footer-title">Навигация</div>
+                <a href="{{ route('authors.index') }}" class="footer-link">Авторы</a>
+                <a href="{{ route('genres.index') }}" class="footer-link">Жанры</a>
+                <a href="{{ route('home') }}" class="footer-link">Кабинет</a>
+                <a href="{{ route('checkout.create') }}" class="footer-link">Клуб</a>
+            </div>
+            <div class="footer-column">
+                <div class="footer-title">Для участника</div>
+                <a href="{{ route('register') }}" class="footer-link">Регистрация</a>
+                <a href="{{ route('login') }}" class="footer-link">Войти</a>
+                <a href="{{ route('wishlist.show') }}" class="footer-link">Мой список</a>
+                <a href="{{ route('books.index') }}" class="footer-link">Подборки</a>
+            </div>
+            <div class="footer-column">
+                <div class="footer-title">О проекте</div>
+                <a href="{{ route('pages.show', 'about') }}" class="footer-link">О клубе</a>
+                <a href="{{ route('pages.show', 'privacy') }}" class="footer-link">Политика</a>
+                <a href="{{ route('pages.show', 'contacts') }}" class="footer-link">Контакты</a>
+                <a href="{{ route('pages.show', 'faq') }}" class="footer-link">FAQ</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Книжный клуб (каталог книг, вишлисты, рецензии, обсуждения глав).</div>
+    </footer>
+</div>
 </body>
 </html>

@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --purple: #7c5cff;
+  --purple-deep: #5a3df0;
+  --purple-bg: #efeaff;
+  --black-bg: #0a0a14;
+  --black-deep: #050509;
+}
+
+html, body, #root {
+  background: #efeaff;
+  color: #14121f;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-display {
+  font-family: "Georgia", "Times New Roman", serif;
+  letter-spacing: -0.02em;
+}
+
+/* grid background for purple sections */
+.bg-grid-purple {
+  background-color: #efeaff;
+  background-image:
+    linear-gradient(rgba(124,92,255,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,255,0.15) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-black {
+  background-color: #0a0a14;
+  background-image:
+    linear-gradient(rgba(124,92,255,0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,255,0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* tape decoration */
+.tape {
+  position: absolute;
+  width: 90px;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, #b9a6ff 0 6px, #9b82ff 6px 12px);
+  opacity: 0.85;
+  transform: rotate(-8deg);
+}
