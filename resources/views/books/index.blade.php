@@ -35,13 +35,13 @@
             </div>
         </div>
         <div class="stack-covers">
-            <a href="{{ route('books.index', ['q' => 'Дюна']) }}" class="cover-card cover-a cover-real">
+            <a href="{{ route('books.show', 'dune') }}" class="cover-card cover-a cover-real">
                 <img src="{{ asset('images/covers/dune.png') }}" alt="Дюна">
             </a>
-            <a href="{{ route('books.index', ['q' => 'Мастер и Маргарита']) }}" class="cover-card cover-b cover-real">
+            <a href="{{ route('books.show', 'master-i-margarita') }}" class="cover-card cover-b cover-real">
                 <img src="{{ asset('images/covers/master-i-margarita.png') }}" alt="Мастер и Маргарита">
             </a>
-            <a href="{{ route('books.index', ['q' => '1984']) }}" class="cover-card cover-c cover-real">
+            <a href="{{ route('books.show', '1984') }}" class="cover-card cover-c cover-real">
                 <img src="{{ asset('images/covers/1984.png') }}" alt="1984">
             </a>
         </div>
@@ -50,41 +50,61 @@
 
 <section class="section-purple bg-grid-purple" id="catalog">
     <div class="section-inner">
-        <div class="d-flex justify-content-between align-items-center mb-3" style="flex-wrap:wrap; gap:.8rem;">
+        <div class="d-flex justify-content-between align-items-end mb-3" style="flex-wrap:wrap; gap:.8rem;">
             <div>
                 <div class="eyebrow">Каталог</div>
-                <h2 class="section-title">Книги, которые мы читаем</h2>
+                <h2 class="section-title" style="margin-bottom:0;">Книги, которые мы читаем</h2>
             </div>
-            <form class="search-form" method="GET" action="{{ route('books.index') }}">
+            <form class="search-form" method="GET" action="{{ route('books.index') }}" style="max-width:22rem;">
                 <input class="form-control" type="search" name="q" value="{{ $q }}" placeholder="Поиск по названию или автору">
                 <button class="club-button" type="submit">Найти</button>
             </form>
         </div>
 
-        <div class="grid-4">
-            @forelse($books as $book)
-                <a href="{{ route('books.show', $book) }}" class="panel">
-                    <div class="book-cover" style="background: linear-gradient(145deg, #1a1529 0%, #2b2147 70%, #6538e0 100%);">{{ $book->title }}</div>
-                    <div style="padding-top:.8rem;">
+        @if($books->isEmpty())
+            <div class="panel mb-3">
+                <h3 class="card-title">Каталог пока пуст</h3>
+                <p class="section-copy mb-0">Запусти сидер демо-данных: <code>php artisan db:seed --class=DemoBookClubSeeder</code></p>
+            </div>
+        @endif
+
+        <div class="catalog-grid">
+            @foreach($books as $book)
+                <a href="{{ route('books.show', $book) }}" class="panel catalog-book-card">
+                    @if($book->cover_path)
+                        <div class="book-cover catalog-book-cover catalog-book-cover-real">
+                            <img src="{{ asset($book->cover_path) }}" alt="{{ $book->title }}">
+                        </div>
+                    @else
+                        <div class="book-cover catalog-book-cover" style="background: linear-gradient(145deg, #1a1529 0%, #2b2147 70%, #6538e0 100%);">{{ $book->title }}</div>
+                    @endif
+                    <div class="catalog-book-card-body">
                         <div class="tag">{{ $book->genres->first()->name ?? 'Книга' }}</div>
                         <h3 class="card-title">{{ $book->title }}</h3>
                         <div class="text-muted" style="font-size:.9rem; margin-top:.2rem;">{{ $book->authors->pluck('name')->join(', ') ?: 'Автор не указан' }}</div>
                         <div class="d-flex justify-content-between text-muted" style="font-size:.85rem; margin-top:.6rem;">
                             <span>{{ $book->pages ?: '—' }} стр.</span>
-                            <span>{{ $book->reviews_count }} рец.</span>
+                            <span>{{ $book->approved_reviews_count }} рец.</span>
                         </div>
-                        <div style="margin-top:.7rem;">
+                        <div class="catalog-book-card-btn">
                             <span class="club-button">Смотреть книгу</span>
                         </div>
                     </div>
                 </a>
-            @empty
-                <div class="panel">
-                    <h3 class="card-title">Каталог пока пуст</h3>
-                    <p class="section-copy mb-0">Заполни базу данными, и книги появятся тут.</p>
-                </div>
-            @endforelse
+            @endforeach
         </div>
+
+        <div class="catalog-strips" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        @if($books->hasMorePages())
+            <div class="catalog-more">
+                <a href="{{ $books->nextPageUrl() }}" class="club-button">Смотреть больше</a>
+            </div>
+        @endif
 
         <div class="mt-4">
             {{ $books->links() }}

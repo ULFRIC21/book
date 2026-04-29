@@ -35,6 +35,13 @@ class HomeController extends Controller
             ],
             'wishlist' => $wishlist,
             'myReviewCount' => $user->reviews()->count(),
+            'latestBooks' => Book::query()
+                ->with(['authors', 'genres'])
+                ->withCount('reviews')
+                ->orderByDesc('published_at')
+                ->orderByDesc('id')
+                ->limit(4)
+                ->get(),
         ]);
     }
 }

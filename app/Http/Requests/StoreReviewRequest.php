@@ -14,7 +14,6 @@ class StoreReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'rating' => ['nullable', 'integer', 'min:1', 'max:5'],
             'title' => ['nullable', 'string', 'max:255'],
             'body' => ['required', 'string', 'max:5000'],
         ];

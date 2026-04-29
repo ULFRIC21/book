@@ -22,6 +22,7 @@ class ChapterController extends Controller
         return view('chapters.show', [
             'book' => $book,
             'chapter' => $chapter,
+            'discussionVisible' => $chapter->is_discussion_visible,
         ]);
     }
 }

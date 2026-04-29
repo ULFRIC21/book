@@ -10,7 +10,7 @@ class ChapterCommentPolicy
 {
     public function create(User $user, Chapter $chapter): bool
     {
-        return $chapter->is_published;
+        return $chapter->is_published && $chapter->is_discussion_visible;
     }
 
     public function delete(User $user, ChapterComment $comment): bool

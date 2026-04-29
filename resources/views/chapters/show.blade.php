@@ -22,19 +22,24 @@
         <div class="col-12 col-xl-5">
             <section class="comments-stage h-100">
                 <div class="comments-stage-head">
-                    <div class="comments-stage-title">{{ $chapter->comments->count() }} комментариев</div>
+                    <div class="comments-stage-title">@if($discussionVisible) {{ $chapter->comments->count() }} комментариев @else Обсуждение закрыто @endif</div>
                     <div class="comments-stage-pill">к главе</div>
                 </div>
 
-                @auth
+                @if(!$discussionVisible)
+                    <p class="section-copy mb-3">Обсуждение этой главы временно скрыто модератором. Текст главы доступен для чтения.</p>
+                @endif
+
+                @if($discussionVisible)
                     <form method="POST" action="{{ route('chapter-comments.store', $chapter) }}" class="comment-dark-form">
                         @csrf
                         <label class="form-label">Ваш комментарий</label>
                         <textarea name="body" class="form-control form-control-dark mb-2" rows="4" maxlength="2000" required placeholder="Что хочется обсудить в этом фрагменте?">{{ old('body') }}</textarea>
-                        <button class="club-button">Отправить</button>
+                        <button class="club-button" type="submit">Отправить</button>
                     </form>
                 @endif
 
+                @if($discussionVisible)
                 <div class="comments-timeline">
                     @forelse($chapter->comments as $comment)
                         <article class="comment-thread-card">
@@ -54,6 +59,7 @@
                         <p class="section-copy mb-0">Комментариев пока нет.</p>
                     @endforelse
                 </div>
+                @endif
             </section>
         </div>
     </div>

@@ -15,11 +15,13 @@ class Chapter extends Model
         'title',
         'body',
         'is_published',
+        'is_discussion_visible',
         'published_at',
     ];
 
     protected $casts = [
         'is_published' => 'bool',
+        'is_discussion_visible' => 'bool',
         'published_at' => 'datetime',
     ];
 

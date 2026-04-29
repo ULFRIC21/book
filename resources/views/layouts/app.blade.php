@@ -27,6 +27,7 @@
                     <a href="{{ route('genres.index') }}" class="club-link {{ request()->routeIs('genres.*') ? 'is-active' : '' }}">Жанры</a>
                     @auth
                         <a href="{{ route('wishlist.show') }}" class="club-link {{ request()->routeIs('wishlist.*') ? 'is-active' : '' }}">Вишлист</a>
+                        <a href="{{ route('favorites.index') }}" class="club-link {{ request()->routeIs('favorites.*') ? 'is-active' : '' }}">Избранное</a>
                         <a href="{{ route('checkout.create') }}" class="club-link {{ request()->routeIs('checkout.*', 'orders.*') ? 'is-active' : '' }}">Клуб</a>
                         @if(auth()->user()->is_admin)
                             <a href="{{ route('admin.index') }}" class="club-link {{ request()->routeIs('admin.*') ? 'is-active' : '' }}">Админка</a>

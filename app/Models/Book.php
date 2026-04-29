@@ -17,6 +17,8 @@ class Book extends Model
         'language',
         'isbn',
         'pages',
+        'price_cents',
+        'currency',
         'published_at',
         'created_by_user_id',
     ];
@@ -24,6 +26,16 @@ class Book extends Model
     protected $casts = [
         'published_at' => 'datetime',
     ];
+
+    public function quotes()
+    {
+        return $this->hasMany(BookQuote::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function favoritedByUsers()
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
 
     public function authors()
     {
